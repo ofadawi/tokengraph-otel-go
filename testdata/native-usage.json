@@ -1,0 +1,393 @@
+[
+  {
+    "name": "OpenAI native chat",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "openai",
+      "model": "model-fixture",
+      "region": "global",
+      "routing": "global",
+      "tier": "standard"
+    },
+    "completion": {
+      "usage": {
+        "prompt_tokens": 14,
+        "completion_tokens": 9,
+        "prompt_tokens_details": {
+          "cached_tokens": 2
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5
+        },
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "openai",
+      "gen_ai.usage.input_tokens": "14",
+      "gen_ai.usage.output_tokens": "9",
+      "gen_ai.usage.cache_read.input_tokens": "2",
+      "gen_ai.usage.cache_write.input_tokens": "0",
+      "gen_ai.usage.reasoning.output_tokens": "5",
+      "tokengraph.usage.contract": "openai_chat_v1",
+      "tokengraph.usage.context_tokens": "14"
+    },
+    "absent": []
+  },
+  {
+    "name": "Anthropic separate cache",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "anthropic",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "input_tokens": 4,
+        "output_tokens": 7,
+        "cache_read_input_tokens": 3,
+        "cache_creation_input_tokens": 5,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2,
+          "ephemeral_1h_input_tokens": 3
+        },
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "anthropic",
+      "gen_ai.usage.input_tokens": "4",
+      "gen_ai.usage.output_tokens": "7",
+      "gen_ai.usage.cache_read.input_tokens": "3",
+      "gen_ai.usage.cache_write.input_tokens": "5",
+      "tokengraph.usage.basis": "input_excludes_cache",
+      "tokengraph.usage.context_tokens": "12",
+      "tokengraph.usage.cache_write_5m_tokens": "2",
+      "tokengraph.usage.cache_write_1h_tokens": "3"
+    },
+    "absent": ["gen_ai.usage.reasoning.output_tokens"]
+  },
+  {
+    "name": "Gemini Developer includes thoughts once",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "gemini_developer",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "prompt_token_count": 10,
+        "candidates_token_count": 4,
+        "thoughts_token_count": 2,
+        "cached_content_token_count": 3,
+        "total_token_count": 16,
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "gcp.gemini",
+      "gen_ai.usage.input_tokens": "10",
+      "gen_ai.usage.output_tokens": "6",
+      "gen_ai.usage.cache_read.input_tokens": "3",
+      "gen_ai.usage.cache_write.input_tokens": "0",
+      "gen_ai.usage.reasoning.output_tokens": "2",
+      "tokengraph.usage.contract": "gemini_generate_content_v1"
+    },
+    "absent": []
+  },
+  {
+    "name": "Vertex native complete implicit zeros",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "vertex",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "promptTokenCount": 7,
+        "candidatesTokenCount": 2,
+        "totalTokenCount": 9,
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "gcp.vertex_ai",
+      "gen_ai.usage.input_tokens": "7",
+      "gen_ai.usage.output_tokens": "2",
+      "gen_ai.usage.cache_read.input_tokens": "0",
+      "gen_ai.usage.cache_write.input_tokens": "0",
+      "gen_ai.usage.reasoning.output_tokens": "0"
+    },
+    "absent": []
+  },
+  {
+    "name": "Bedrock Converse cache split",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "bedrock",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 8,
+        "cacheReadInputTokens": 3,
+        "cacheWriteInputTokens": 2,
+        "cacheDetails": [
+          {
+            "ttl": "5m",
+            "inputTokens": 2
+          }
+        ],
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "aws.bedrock",
+      "gen_ai.usage.input_tokens": "4",
+      "gen_ai.usage.output_tokens": "8",
+      "gen_ai.usage.cache_read.input_tokens": "3",
+      "gen_ai.usage.cache_write.input_tokens": "2",
+      "tokengraph.usage.version": "1",
+      "tokengraph.usage.context_tokens": "9",
+      "tokengraph.usage.cache_write_5m_tokens": "2",
+      "tokengraph.usage.cache_write_1h_tokens": "0"
+    },
+    "absent": ["tokengraph.usage.contract"]
+  },
+  {
+    "name": "Azure Responses with explicit deployment",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "azure_openai",
+      "model": "model-fixture",
+      "api": "responses",
+      "region": "eastus2",
+      "routing": "global",
+      "tier": "standard",
+      "providerEndpoint": "https://example.openai.azure.com/route?key=PRIVATE_SENTINEL",
+      "deployment": "deployment-a"
+    },
+    "completion": {
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 9,
+        "input_tokens_details": {
+          "cached_tokens": 2
+        },
+        "output_tokens_details": {
+          "reasoning_tokens": 5
+        },
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "azure.ai.openai",
+      "gen_ai.usage.input_tokens": "14",
+      "gen_ai.usage.output_tokens": "9",
+      "gen_ai.usage.cache_read.input_tokens": "2",
+      "gen_ai.usage.cache_write.input_tokens": "0",
+      "gen_ai.usage.reasoning.output_tokens": "5",
+      "tokengraph.usage.contract": "openai_responses_v1",
+      "tokengraph.deployment.id": "deployment-a",
+      "tokengraph.endpoint": "https://example.openai.azure.com"
+    },
+    "absent": []
+  },
+  {
+    "name": "LiteLLM keeps proxy identity and missing cache",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "litellm",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "prompt_tokens": 10,
+        "completion_tokens": 7,
+        "cost": 999.25,
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "litellm",
+      "gen_ai.usage.input_tokens": "10",
+      "gen_ai.usage.output_tokens": "7"
+    },
+    "absent": [
+      "tokengraph.usage.contract",
+      "gen_ai.usage.cache_read.input_tokens",
+      "gen_ai.usage.cache_write.input_tokens",
+      "gen_ai.usage.reasoning.output_tokens"
+    ]
+  },
+  {
+    "name": "Malformed complete Gemini counters stay unknown",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "vertex",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "promptTokenCount": 14,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 22,
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "gcp.vertex_ai"
+    },
+    "absent": [
+      "gen_ai.usage.input_tokens",
+      "gen_ai.usage.output_tokens",
+      "gen_ai.usage.cache_read.input_tokens",
+      "gen_ai.usage.reasoning.output_tokens"
+    ]
+  },
+  {
+    "name": "Incomplete Bedrock TTL stays unknown",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "bedrock",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "inputTokens": 4,
+        "outputTokens": 8,
+        "cacheWriteInputTokens": 2,
+        "cacheDetails": [
+          {
+            "ttl": "5m"
+          },
+          {
+            "ttl": "1h",
+            "inputTokens": 2
+          }
+        ],
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "aws.bedrock",
+      "gen_ai.usage.input_tokens": "4",
+      "gen_ai.usage.output_tokens": "8",
+      "gen_ai.usage.cache_write.input_tokens": "2"
+    },
+    "absent": [
+      "tokengraph.usage.cache_write_5m_tokens",
+      "tokengraph.usage.cache_write_1h_tokens",
+      "gen_ai.usage.cache_read.input_tokens"
+    ]
+  },
+  {
+    "name": "Zero cache is not inferred from ordinary chat totals",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "openai",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "prompt_tokens": 3,
+        "completion_tokens": 4,
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "openai",
+      "gen_ai.usage.input_tokens": "3",
+      "gen_ai.usage.output_tokens": "4"
+    },
+    "absent": [
+      "gen_ai.usage.cache_read.input_tokens",
+      "gen_ai.usage.reasoning.output_tokens"
+    ]
+  },
+  {
+    "name": "OpenAI audio stays unsupported",
+    "context": {
+      "service": "checkout",
+      "workflow": "request-review",
+      "route": "openai",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "prompt_tokens": 4,
+        "completion_tokens": 9,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 4
+        },
+        "prompt": "PRIVATE_SENTINEL"
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": {
+      "gen_ai.provider.name": "openai",
+      "gen_ai.usage.input_tokens": "4",
+      "gen_ai.usage.output_tokens": "9",
+      "gen_ai.usage.cache_read.input_tokens": "0",
+      "tokengraph.usage.modality": "unsupported"
+    },
+    "absent": []
+  },
+  {
+    "name": "Gemini explicit null is unknown, not zero",
+    "context": {
+      "service": "checkout",
+      "route": "gemini_developer",
+      "model": "model-fixture"
+    },
+    "completion": {
+      "usage": {
+        "prompt_token_count": 10,
+        "candidates_token_count": 4,
+        "cached_content_token_count": null,
+        "total_token_count": 14
+      },
+      "responseId": "request-fixture",
+      "model": "model-fixture-v1"
+    },
+    "expected": { "gen_ai.provider.name": "gcp.gemini" },
+    "absent": [
+      "gen_ai.usage.input_tokens",
+      "gen_ai.usage.output_tokens",
+      "gen_ai.usage.cache_read.input_tokens"
+    ]
+  }
+]
